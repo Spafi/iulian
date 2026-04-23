@@ -6,15 +6,15 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0"
     />
-    <title>Will Iulian Show Up?</title>
+    <title>Will They Show Up?</title>
     <meta
       name="description"
-      content="A chaotic Three.js probability machine estimating whether Iulian shows up today."
+      content="A chaotic Three.js probability machine estimating whether someone shows up today."
     />
-    <meta property="og:title" content="Will Iulian Show Up?" />
+    <meta property="og:title" content="Will They Show Up?" />
     <meta
       property="og:description"
-      content="A neon probability machine for today's Iulian attendance forecast."
+      content="A neon probability machine for today's attendance forecast."
     />
     <meta property="og:type" content="website" />
   </head>
@@ -23,7 +23,7 @@
       <div class="scene-shell">
         <div class="hud">
           <p class="eyebrow">TODAY'S ULTRA-SCIENTIFIC FORECAST</p>
-          <h1>Will Iulian show up?</h1>
+          <h1>Will <span id="guest-name">Iulian</span> show up?</h1>
           <p class="subtitle">
             We asked the cosmos, a disco ball, and one extremely biased
             algorithm.
@@ -44,9 +44,16 @@
 
           <button id="reroll" type="button">Recalculate the Vibes</button>
 
+          <p class="share-note">
+            Try
+            <span id="url-example"></span>
+            or
+            <span id="query-example"></span>
+          </p>
+
           <p class="footer-note">
             Updated for <span id="today"></span>. Accuracy not approved by
-            statistics, physics, or Iulian.
+            statistics, physics, or <span id="footer-name">Iulian</span>.
           </p>
         </div>
       </div>

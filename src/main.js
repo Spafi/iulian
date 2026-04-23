@@ -1,10 +1,14 @@
 import "./style.css";
 import * as THREE from "three";
 
+const guestNameEl = document.querySelector("#guest-name");
 const percentageEl = document.querySelector("#percentage");
 const verdictEl = document.querySelector("#verdict");
 const rerollBtn = document.querySelector("#reroll");
 const todayEl = document.querySelector("#today");
+const footerNameEl = document.querySelector("#footer-name");
+const urlExampleEl = document.querySelector("#url-example");
+const queryExampleEl = document.querySelector("#query-example");
 const shellEl = document.querySelector(".scene-shell");
 
 todayEl.textContent = new Intl.DateTimeFormat("en-US", {
@@ -14,10 +18,60 @@ todayEl.textContent = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
 }).format(new Date());
 
+const fallbackName = "Iulian";
+
+function readNameFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const queryName = params.get("name")?.trim();
+
+  if (queryName) {
+    return queryName;
+  }
+
+  const pathName = decodeURIComponent(window.location.pathname)
+    .replace(/^\/+|\/+$/g, "")
+    .trim();
+
+  if (pathName) {
+    return pathName
+      .split("/")
+      .filter(Boolean)
+      .map((part) => part.replace(/[-_]+/g, " "))
+      .join(" ");
+  }
+
+  return fallbackName;
+}
+
+function normalizeName(input) {
+  const collapsed = input
+    .replace(/[<>]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return collapsed || fallbackName;
+}
+
+function titleCaseName(name) {
+  return name.replace(/\b\p{L}/gu, (character) => character.toUpperCase());
+}
+
+const guestName = titleCaseName(normalizeName(readNameFromUrl()));
+
+guestNameEl.textContent = guestName;
+footerNameEl.textContent = guestName;
+document.title = `Will ${guestName} Show Up?`;
+
+const canonicalPathExample = `/${encodeURIComponent(guestName.toLowerCase().replace(/\s+/g, "-"))}`;
+const queryExample = `/?name=${encodeURIComponent(guestName)}`;
+
+urlExampleEl.textContent = canonicalPathExample;
+queryExampleEl.textContent = queryExample;
+
 const verdicts = [
   {
     max: 14,
-    text: "Absolutely not. Iulian is spiritually still in pajamas.",
+    text: `Absolutely not. ${guestName} is spiritually still in pajamas.`,
   },
   {
     max: 34,
@@ -25,7 +79,7 @@ const verdicts = [
   },
   {
     max: 54,
-    text: "A dramatic maybe. He is probably typing 'on my way' right now.",
+    text: `A dramatic maybe. ${guestName} is probably typing 'on my way' right now.`,
   },
   {
     max: 74,
@@ -33,11 +87,11 @@ const verdicts = [
   },
   {
     max: 89,
-    text: "Strong odds. The universe already reserved him a chair.",
+    text: `Strong odds. The universe already reserved ${guestName} a chair.`,
   },
   {
     max: 100,
-    text: "Lock in. If he misses this, destiny owes everyone an apology.",
+    text: `Lock in. If ${guestName} misses this, destiny owes everyone an apology.`,
   },
 ];
 
@@ -153,7 +207,9 @@ function randomPercentage() {
 }
 
 function lookupVerdict(value) {
-  return verdicts.find((entry) => value <= entry.max)?.text ?? verdicts.at(-1).text;
+  return (
+    verdicts.find((entry) => value <= entry.max)?.text ?? verdicts.at(-1).text
+  );
 }
 
 function applyPercentage(value) {
