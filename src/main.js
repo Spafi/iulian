@@ -2,6 +2,8 @@ import "./style.css";
 import * as THREE from "three";
 
 const guestNameEl = document.querySelector("#guest-name");
+const nameFormEl = document.querySelector("#name-form");
+const nameInputEl = document.querySelector("#name-input");
 const percentageEl = document.querySelector("#percentage");
 const verdictEl = document.querySelector("#verdict");
 const rerollBtn = document.querySelector("#reroll");
@@ -56,44 +58,63 @@ function titleCaseName(name) {
   return name.replace(/\b\p{L}/gu, (character) => character.toUpperCase());
 }
 
-const guestName = titleCaseName(normalizeName(readNameFromUrl()));
+function slugifyName(name) {
+  return name
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^\w\s-]/g, "")
+    .trim()
+    .replace(/[\s_-]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
 
-guestNameEl.textContent = guestName;
-footerNameEl.textContent = guestName;
-document.title = `Will ${guestName} Show Up?`;
+function buildVerdicts(name) {
+  return [
+    {
+      max: 14,
+      text: `Absolutely not. ${name} is spiritually still in pajamas.`,
+    },
+    {
+      max: 34,
+      text: "Possible, but only if teleportation or guilt kicks in.",
+    },
+    {
+      max: 54,
+      text: `A dramatic maybe. ${name} is probably typing 'on my way' right now.`,
+    },
+    {
+      max: 74,
+      text: "Suspiciously plausible. Someone keep the snacks warm.",
+    },
+    {
+      max: 89,
+      text: `Strong odds. The universe already reserved ${name} a chair.`,
+    },
+    {
+      max: 100,
+      text: `Lock in. If ${name} misses this, destiny owes everyone an apology.`,
+    },
+  ];
+}
 
-const canonicalPathExample = `/${encodeURIComponent(guestName.toLowerCase().replace(/\s+/g, "-"))}`;
-const queryExample = `/?name=${encodeURIComponent(guestName)}`;
+function updateNameReferences(name) {
+  const canonicalPathExample = `/${slugifyName(name) || "iulian"}`;
+  const queryExample = `/?name=${encodeURIComponent(name)}`;
 
-urlExampleEl.textContent = canonicalPathExample;
-queryExampleEl.textContent = queryExample;
+  guestNameEl.textContent = name;
+  footerNameEl.textContent = name;
+  nameInputEl.value = name;
+  document.title = `Will ${name} Show Up?`;
+  urlExampleEl.textContent = canonicalPathExample;
+  queryExampleEl.textContent = queryExample;
 
-const verdicts = [
-  {
-    max: 14,
-    text: `Absolutely not. ${guestName} is spiritually still in pajamas.`,
-  },
-  {
-    max: 34,
-    text: "Possible, but only if teleportation or guilt kicks in.",
-  },
-  {
-    max: 54,
-    text: `A dramatic maybe. ${guestName} is probably typing 'on my way' right now.`,
-  },
-  {
-    max: 74,
-    text: "Suspiciously plausible. Someone keep the snacks warm.",
-  },
-  {
-    max: 89,
-    text: `Strong odds. The universe already reserved ${guestName} a chair.`,
-  },
-  {
-    max: 100,
-    text: `Lock in. If ${guestName} misses this, destiny owes everyone an apology.`,
-  },
-];
+  window.history.replaceState({}, "", canonicalPathExample);
+}
+
+let currentGuestName = titleCaseName(normalizeName(readNameFromUrl()));
+let currentVerdicts = buildVerdicts(currentGuestName);
+
+updateNameReferences(currentGuestName);
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x030712, 0.06);
@@ -208,7 +229,8 @@ function randomPercentage() {
 
 function lookupVerdict(value) {
   return (
-    verdicts.find((entry) => value <= entry.max)?.text ?? verdicts.at(-1).text
+    currentVerdicts.find((entry) => value <= entry.max)?.text ??
+    currentVerdicts.at(-1).text
   );
 }
 
@@ -226,6 +248,15 @@ function applyPercentage(value) {
 }
 
 rerollBtn.addEventListener("click", () => {
+  applyPercentage(randomPercentage());
+});
+
+nameFormEl.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  currentGuestName = titleCaseName(normalizeName(nameInputEl.value));
+  currentVerdicts = buildVerdicts(currentGuestName);
+  updateNameReferences(currentGuestName);
   applyPercentage(randomPercentage());
 });
 
