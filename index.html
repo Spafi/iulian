@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Will Iulian Show Up?</title>
+    <meta
+      name="description"
+      content="A chaotic Three.js probability machine estimating whether Iulian shows up today."
+    />
+    <meta property="og:title" content="Will Iulian Show Up?" />
+    <meta
+      property="og:description"
+      content="A neon probability machine for today's Iulian attendance forecast."
+    />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="scene-shell">
+        <div class="hud">
+          <p class="eyebrow">TODAY'S ULTRA-SCIENTIFIC FORECAST</p>
+          <h1>Will Iulian show up?</h1>
+          <p class="subtitle">
+            We asked the cosmos, a disco ball, and one extremely biased
+            algorithm.
+          </p>
+
+          <div class="meter">
+            <div class="meter-ring">
+              <div class="meter-core">
+                <span id="percentage">67%</span>
+                <span class="meter-label">chance of arrival</span>
+              </div>
+            </div>
+          </div>
+
+          <p id="verdict" class="verdict">
+            Suspiciously plausible. Someone keep the snacks warm.
+          </p>
+
+          <button id="reroll" type="button">Recalculate the Vibes</button>
+
+          <p class="footer-note">
+            Updated for <span id="today"></span>. Accuracy not approved by
+            statistics, physics, or Iulian.
+          </p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

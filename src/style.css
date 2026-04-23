@@ -1,0 +1,261 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;800&display=swap");
+
+:root {
+  --bg-dark: #04030a;
+  --bg-mid: #0d1028;
+  --text-main: #fdf7ff;
+  --text-soft: rgba(253, 247, 255, 0.72);
+  --card-bg: rgba(11, 13, 31, 0.62);
+  --card-border: rgba(255, 255, 255, 0.16);
+  --accent-pink: #ff4fd8;
+  --accent-cyan: #33f0ff;
+  --accent-gold: #ffe68a;
+  --score-hue: 84;
+  --score-fill: 67%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  overflow: hidden;
+  font-family: "Manrope", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at top, rgba(51, 240, 255, 0.2), transparent 36%),
+    radial-gradient(circle at 80% 20%, rgba(255, 79, 216, 0.2), transparent 28%),
+    linear-gradient(145deg, var(--bg-dark), var(--bg-mid) 54%, #02040b);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+body::before {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 70px 70px;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+  opacity: 0.25;
+}
+
+body::after {
+  background:
+    radial-gradient(circle at center, transparent 50%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+#app,
+.scene-shell {
+  min-height: 100vh;
+}
+
+.scene-shell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  isolation: isolate;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+}
+
+.hud {
+  width: min(100%, 720px);
+  padding: clamp(28px, 4vw, 42px);
+  border: 1px solid var(--card-border);
+  border-radius: 32px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.12), transparent 40%),
+    var(--card-bg);
+  backdrop-filter: blur(22px);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.42),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.32em;
+  font-size: 0.74rem;
+  color: var(--accent-cyan);
+}
+
+h1 {
+  margin: 12px 0 0;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+}
+
+.subtitle,
+.footer-note {
+  margin: 14px auto 0;
+  max-width: 40ch;
+  color: var(--text-soft);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.meter {
+  display: grid;
+  place-items: center;
+  margin: 32px 0 18px;
+}
+
+.meter-ring {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(220px, 40vw, 320px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    conic-gradient(
+      from 180deg,
+      hsl(var(--score-hue) 88% 56%) 0 var(--score-fill),
+      rgba(255, 255, 255, 0.08) var(--score-fill) 100%
+    );
+  box-shadow:
+    0 0 55px hsla(var(--score-hue) 88% 56% / 0.36),
+    inset 0 0 30px rgba(255, 255, 255, 0.15);
+  transition: background 300ms ease, box-shadow 300ms ease;
+}
+
+.meter-ring::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.14), transparent 45%),
+    rgba(2, 5, 15, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.meter-core {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+}
+
+#percentage {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(4.5rem, 12vw, 7rem);
+  line-height: 0.9;
+  text-shadow: 0 0 25px hsla(var(--score-hue) 90% 65% / 0.6);
+}
+
+.meter-label {
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.76rem;
+}
+
+.verdict {
+  margin: 0 auto;
+  max-width: 34ch;
+  font-size: clamp(1.05rem, 3vw, 1.28rem);
+  line-height: 1.5;
+  font-weight: 800;
+}
+
+button {
+  margin-top: 28px;
+  border: 0;
+  border-radius: 999px;
+  padding: 16px 28px;
+  background:
+    linear-gradient(120deg, var(--accent-pink), #ff8e5f 52%, var(--accent-gold));
+  color: #1c0f12;
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow:
+    0 14px 35px rgba(255, 79, 216, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+button:hover {
+  transform: translateY(-2px) scale(1.01);
+  filter: saturate(1.15);
+  box-shadow:
+    0 20px 45px rgba(255, 79, 216, 0.36),
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+}
+
+button:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.pulse .meter-ring {
+  animation: score-burst 620ms ease;
+}
+
+@keyframes score-burst {
+  0% {
+    transform: scale(0.9);
+    filter: saturate(0.65);
+  }
+
+  45% {
+    transform: scale(1.04);
+  }
+
+  100% {
+    transform: scale(1);
+    filter: saturate(1);
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    overflow-y: auto;
+  }
+
+  .scene-shell {
+    padding: 18px;
+  }
+
+  .hud {
+    padding: 24px 18px 28px;
+    border-radius: 24px;
+  }
+
+  .eyebrow {
+    letter-spacing: 0.24em;
+  }
+
+  .subtitle,
+  .footer-note {
+    font-size: 0.93rem;
+  }
+
+  button {
+    width: 100%;
+  }
+}
