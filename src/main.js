@@ -7,10 +7,10 @@ const nameInputEl = document.querySelector("#name-input");
 const percentageEl = document.querySelector("#percentage");
 const verdictEl = document.querySelector("#verdict");
 const rerollBtn = document.querySelector("#reroll");
+const shamefulShareBtn = document.querySelector("#shameful-share");
+const shareFeedbackEl = document.querySelector("#share-feedback");
 const todayEl = document.querySelector("#today");
 const footerNameEl = document.querySelector("#footer-name");
-const urlExampleEl = document.querySelector("#url-example");
-const queryExampleEl = document.querySelector("#query-example");
 const shellEl = document.querySelector(".scene-shell");
 
 todayEl.textContent = new Intl.DateTimeFormat("en-US", {
@@ -43,6 +43,17 @@ function readNameFromUrl() {
   }
 
   return fallbackName;
+}
+
+function readScoreFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const scoreValue = Number.parseInt(params.get("score") ?? "", 10);
+
+  if (Number.isNaN(scoreValue) || scoreValue < 0 || scoreValue > 100) {
+    return null;
+  }
+
+  return scoreValue;
 }
 
 function normalizeName(input) {
@@ -98,23 +109,38 @@ function buildVerdicts(name) {
 }
 
 function updateNameReferences(name) {
-  const canonicalPathExample = `/${slugifyName(name) || "iulian"}`;
-  const queryExample = `/?name=${encodeURIComponent(name)}`;
-
   guestNameEl.textContent = name;
   footerNameEl.textContent = name;
   nameInputEl.value = name;
   document.title = `Will ${name} Show Up?`;
-  urlExampleEl.textContent = canonicalPathExample;
-  queryExampleEl.textContent = queryExample;
-
-  window.history.replaceState({}, "", canonicalPathExample);
 }
 
 let currentGuestName = titleCaseName(normalizeName(readNameFromUrl()));
 let currentVerdicts = buildVerdicts(currentGuestName);
+let currentScore = readScoreFromUrl() ?? randomPercentage();
+
+function buildShareUrl(name, score) {
+  const shareUrl = new URL(window.location.origin);
+  shareUrl.pathname = `/${slugifyName(name) || "iulian"}`;
+  shareUrl.searchParams.set("score", String(score));
+  return shareUrl.toString();
+}
+
+function syncUrl() {
+  const nextUrl = buildShareUrl(currentGuestName, currentScore);
+  window.history.replaceState({}, "", nextUrl);
+}
+
+function setShareFeedback(message) {
+  shareFeedbackEl.textContent = message;
+}
+
+function buildShareText() {
+  return `The shameful attendance machine says ${currentGuestName} is ${currentScore}% likely to show up today.`;
+}
 
 updateNameReferences(currentGuestName);
+syncUrl();
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(0x030712, 0.06);
@@ -235,12 +261,15 @@ function lookupVerdict(value) {
 }
 
 function applyPercentage(value) {
+  currentScore = value;
   percentageEl.textContent = `${value}%`;
   verdictEl.textContent = lookupVerdict(value);
 
   const hue = 10 + value * 1.1;
   document.documentElement.style.setProperty("--score-hue", `${hue}`);
   document.documentElement.style.setProperty("--score-fill", `${value}%`);
+  syncUrl();
+  setShareFeedback("");
 
   shellEl.classList.remove("pulse");
   void shellEl.offsetWidth;
@@ -260,7 +289,37 @@ nameFormEl.addEventListener("submit", (event) => {
   applyPercentage(randomPercentage());
 });
 
-applyPercentage(randomPercentage());
+shamefulShareBtn.addEventListener("click", async () => {
+  const shareUrl = buildShareUrl(currentGuestName, currentScore);
+  const shareText = buildShareText();
+
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: `Will ${currentGuestName} Show Up?`,
+        text: shareText,
+        url: shareUrl,
+      });
+      setShareFeedback("Shame successfully broadcast.");
+      return;
+    }
+
+    const socialUrl = new URL("https://twitter.com/intent/tweet");
+    socialUrl.searchParams.set("text", shareText);
+    socialUrl.searchParams.set("url", shareUrl);
+    window.open(socialUrl.toString(), "_blank", "noopener,noreferrer");
+    setShareFeedback("Share window opened. Use your powers irresponsibly.");
+  } catch (error) {
+    try {
+      await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
+      setShareFeedback("Share text copied. Paste it anywhere shame is welcome.");
+    } catch {
+      setShareFeedback("Sharing failed. The shame remains local.");
+    }
+  }
+});
+
+applyPercentage(currentScore);
 
 const clock = new THREE.Clock();
 

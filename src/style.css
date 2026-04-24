@@ -5,7 +5,7 @@
   --bg-mid: #0d1028;
   --text-main: #fdf7ff;
   --text-soft: rgba(253, 247, 255, 0.72);
-  --card-bg: rgba(11, 13, 31, 0.62);
+  --card-bg: rgba(11, 13, 31, 0.4);
   --card-border: rgba(255, 255, 255, 0.16);
   --accent-pink: #ff4fd8;
   --accent-cyan: #33f0ff;
@@ -81,7 +81,7 @@ canvas {
   border: 1px solid var(--card-border);
   border-radius: 32px;
   background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.12), transparent 40%),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.08), transparent 40%),
     var(--card-bg);
   backdrop-filter: blur(22px);
   box-shadow:
@@ -106,7 +106,7 @@ h1 {
 }
 
 .subtitle,
-.share-note,
+.share-feedback,
 .footer-note {
   margin: 14px auto 0;
   max-width: 40ch;
@@ -226,31 +226,17 @@ h1 {
   font-weight: 800;
 }
 
-.share-note {
-  margin-top: 16px;
-  font-size: 0.95rem;
-}
-
-.share-note span {
-  display: inline-block;
-  margin: 0 0.25rem;
-  padding: 0.12rem 0.55rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: var(--text-main);
-  font-family: "Bebas Neue", sans-serif;
-  letter-spacing: 0.06em;
-  font-size: 1.05rem;
+.action-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 28px;
 }
 
 button {
-  margin-top: 28px;
   border: 0;
   border-radius: 999px;
   padding: 16px 28px;
-  background:
-    linear-gradient(120deg, var(--accent-pink), #ff8e5f 52%, var(--accent-gold));
   color: #1c0f12;
   font: inherit;
   font-weight: 800;
@@ -265,6 +251,21 @@ button {
     filter 180ms ease;
 }
 
+#reroll,
+#name-submit {
+  background:
+    linear-gradient(120deg, var(--accent-pink), #ff8e5f 52%, var(--accent-gold));
+}
+
+.secondary-button {
+  background:
+    linear-gradient(140deg, rgba(51, 240, 255, 0.92), rgba(125, 194, 255, 0.92));
+  color: #06141f;
+  box-shadow:
+    0 14px 35px rgba(51, 240, 255, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+}
+
 button:hover {
   transform: translateY(-2px) scale(1.01);
   filter: saturate(1.15);
@@ -275,6 +276,12 @@ button:hover {
 
 button:active {
   transform: translateY(1px) scale(0.99);
+}
+
+.share-feedback {
+  min-height: 1.6em;
+  margin-top: 14px;
+  font-size: 0.95rem;
 }
 
 .pulse .meter-ring {
@@ -316,12 +323,16 @@ button:active {
   }
 
   .subtitle,
-  .share-note,
+  .share-feedback,
   .footer-note {
     font-size: 0.93rem;
   }
 
   .name-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .action-row {
     grid-template-columns: 1fr;
   }
 
