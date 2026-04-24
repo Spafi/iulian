@@ -25,7 +25,8 @@ body {
 }
 
 body {
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   font-family: "Manrope", sans-serif;
   color: var(--text-main);
   background:
@@ -64,8 +65,8 @@ body::after {
 .scene-shell {
   position: relative;
   display: grid;
-  place-items: center;
-  padding: 24px;
+  place-items: start center;
+  padding: clamp(24px, 4vh, 48px) 24px;
   isolation: isolate;
 }
 
@@ -305,10 +306,6 @@ button:active {
 }
 
 @media (max-width: 640px) {
-  body {
-    overflow-y: auto;
-  }
-
   .scene-shell {
     padding: 18px;
   }
