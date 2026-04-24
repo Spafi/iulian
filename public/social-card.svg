@@ -1,0 +1,60 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#05070E"/>
+  <circle cx="182" cy="124" r="214" fill="url(#paint0_radial)" fill-opacity="0.85"/>
+  <circle cx="962" cy="162" r="214" fill="url(#paint1_radial)" fill-opacity="0.9"/>
+  <circle cx="1012" cy="550" r="190" fill="url(#paint2_radial)" fill-opacity="0.6"/>
+  <g opacity="0.12">
+    <path d="M70 76H1130" stroke="white"/>
+    <path d="M70 136H1130" stroke="white"/>
+    <path d="M70 196H1130" stroke="white"/>
+    <path d="M70 256H1130" stroke="white"/>
+    <path d="M70 316H1130" stroke="white"/>
+    <path d="M70 376H1130" stroke="white"/>
+    <path d="M70 436H1130" stroke="white"/>
+    <path d="M70 496H1130" stroke="white"/>
+    <path d="M70 556H1130" stroke="white"/>
+    <path d="M70 76V556" stroke="white"/>
+    <path d="M170 76V556" stroke="white"/>
+    <path d="M270 76V556" stroke="white"/>
+    <path d="M370 76V556" stroke="white"/>
+    <path d="M470 76V556" stroke="white"/>
+    <path d="M570 76V556" stroke="white"/>
+    <path d="M670 76V556" stroke="white"/>
+    <path d="M770 76V556" stroke="white"/>
+    <path d="M870 76V556" stroke="white"/>
+    <path d="M970 76V556" stroke="white"/>
+    <path d="M1070 76V556" stroke="white"/>
+  </g>
+  <rect x="70" y="70" width="1060" height="490" rx="36" fill="url(#paint3_linear)" fill-opacity="0.68" stroke="white" stroke-opacity="0.18"/>
+  <text fill="#33F0FF" xml:space="preserve" style="white-space: pre" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="0.2em"><tspan x="124" y="153.5">TODAY'S ULTRA-SCIENTIFIC FORECAST</tspan></text>
+  <text fill="#FDF7FF" xml:space="preserve" style="white-space: pre" font-family="Arial Black, Arial, sans-serif" font-size="86" font-weight="900" letter-spacing="0.03em"><tspan x="124" y="254.5">WILL IULIAN</tspan><tspan x="124" y="340.5">SHOW UP?</tspan></text>
+  <circle cx="902" cy="315" r="136" fill="white" fill-opacity="0.08" stroke="url(#paint4_linear)" stroke-width="18"/>
+  <circle cx="902" cy="315" r="104" fill="#080B1C"/>
+  <text fill="#FDF7FF" xml:space="preserve" style="white-space: pre" font-family="Arial Black, Arial, sans-serif" font-size="106" font-weight="900" text-anchor="middle"><tspan x="902" y="335">67%</tspan></text>
+  <text fill="#FDF7FF" fill-opacity="0.76" xml:space="preserve" style="white-space: pre" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle"><tspan x="902" y="375">chance of arrival</tspan></text>
+  <text fill="#FDF7FF" xml:space="preserve" style="white-space: pre" font-family="Arial, sans-serif" font-size="34" font-weight="800"><tspan x="124" y="442.5">A flashy party predictor built for jokes, roasts, and</tspan><tspan x="124" y="488.5">shameful social sharing.</tspan></text>
+  <text fill="#FDF7FF" fill-opacity="0.64" xml:space="preserve" style="white-space: pre" font-family="Arial, sans-serif" font-size="24" font-weight="700"><tspan x="124" y="538.5">will-iulian-show-up.com</tspan></text>
+  <defs>
+    <radialGradient id="paint0_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(182 124) rotate(90) scale(214)">
+      <stop stop-color="#33F0FF"/>
+      <stop offset="1" stop-color="#33F0FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="paint1_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(962 162) rotate(90) scale(214)">
+      <stop stop-color="#FF4FD8"/>
+      <stop offset="1" stop-color="#FF4FD8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="paint2_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1012 550) rotate(90) scale(190)">
+      <stop stop-color="#FFE68A"/>
+      <stop offset="1" stop-color="#FFE68A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paint3_linear" x1="110" y1="100" x2="1068" y2="548" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#171B3F"/>
+      <stop offset="1" stop-color="#0B0F23"/>
+    </linearGradient>
+    <linearGradient id="paint4_linear" x1="766" y1="315" x2="1038" y2="315" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF4FD8"/>
+      <stop offset="0.52" stop-color="#FFE68A"/>
+      <stop offset="1" stop-color="#33F0FF"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -139,6 +139,210 @@ function buildShareText() {
   return `The shameful attendance machine says ${currentGuestName} is ${currentScore}% likely to show up today.`;
 }
 
+function getPublicBaseUrl() {
+  const canonicalHref =
+    document.querySelector('link[rel="canonical"]')?.getAttribute("href") ??
+    "https://will-iulian-show-up.com/";
+
+  const canonicalUrl = new URL(canonicalHref, window.location.origin);
+  return canonicalUrl.origin;
+}
+
+function wrapText(context, text, maxWidth) {
+  const words = text.split(/\s+/);
+  const lines = [];
+  let currentLine = "";
+
+  for (const word of words) {
+    const nextLine = currentLine ? `${currentLine} ${word}` : word;
+
+    if (context.measureText(nextLine).width > maxWidth && currentLine) {
+      lines.push(currentLine);
+      currentLine = word;
+      continue;
+    }
+
+    currentLine = nextLine;
+  }
+
+  if (currentLine) {
+    lines.push(currentLine);
+  }
+
+  return lines;
+}
+
+function drawRoundedRect(context, x, y, width, height, radius) {
+  const clampedRadius = Math.min(radius, width / 2, height / 2);
+
+  context.beginPath();
+  context.moveTo(x + clampedRadius, y);
+  context.lineTo(x + width - clampedRadius, y);
+  context.quadraticCurveTo(x + width, y, x + width, y + clampedRadius);
+  context.lineTo(x + width, y + height - clampedRadius);
+  context.quadraticCurveTo(
+    x + width,
+    y + height,
+    x + width - clampedRadius,
+    y + height,
+  );
+  context.lineTo(x + clampedRadius, y + height);
+  context.quadraticCurveTo(x, y + height, x, y + height - clampedRadius);
+  context.lineTo(x, y + clampedRadius);
+  context.quadraticCurveTo(x, y, x + clampedRadius, y);
+  context.closePath();
+}
+
+async function createSharePoster() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1350;
+
+  const context = canvas.getContext("2d");
+  const gradient = context.createLinearGradient(0, 0, 1080, 1350);
+  gradient.addColorStop(0, "#090814");
+  gradient.addColorStop(0.45, "#14193b");
+  gradient.addColorStop(1, "#05070e");
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, canvas.width, canvas.height);
+
+  const orbGradient = context.createRadialGradient(180, 200, 30, 180, 200, 320);
+  orbGradient.addColorStop(0, "rgba(51, 240, 255, 0.42)");
+  orbGradient.addColorStop(1, "rgba(51, 240, 255, 0)");
+  context.fillStyle = orbGradient;
+  context.fillRect(0, 0, canvas.width, canvas.height);
+
+  const glowGradient = context.createRadialGradient(900, 260, 20, 900, 260, 280);
+  glowGradient.addColorStop(0, "rgba(255, 79, 216, 0.4)");
+  glowGradient.addColorStop(1, "rgba(255, 79, 216, 0)");
+  context.fillStyle = glowGradient;
+  context.fillRect(0, 0, canvas.width, canvas.height);
+
+  context.fillStyle = "rgba(255, 255, 255, 0.05)";
+  for (let index = 0; index < 80; index += 1) {
+    const x = (index * 173) % canvas.width;
+    const y = (index * 241) % canvas.height;
+    const size = 2 + ((index * 7) % 6);
+    context.beginPath();
+    context.arc(x, y, size, 0, Math.PI * 2);
+    context.fill();
+  }
+
+  context.fillStyle = "rgba(8, 11, 28, 0.54)";
+  context.strokeStyle = "rgba(255, 255, 255, 0.14)";
+  context.lineWidth = 2;
+  drawRoundedRect(context, 72, 70, 936, 1210, 38);
+  context.fill();
+  context.stroke();
+
+  context.fillStyle = "rgba(255, 255, 255, 0.06)";
+  drawRoundedRect(context, 118, 160, 844, 390, 28);
+  context.fill();
+
+  context.fillStyle = "#33f0ff";
+  context.font = "700 28px Manrope, sans-serif";
+  context.fillText("TODAY'S ULTRA-SCIENTIFIC FORECAST", 126, 140);
+
+  context.fillStyle = "#fdf7ff";
+  context.font = "900 92px Bebas Neue, Manrope, sans-serif";
+  context.fillText("WILL", 126, 270);
+
+  context.font = "900 108px Bebas Neue, Manrope, sans-serif";
+  const nameLines = wrapText(context, currentGuestName.toUpperCase(), 540);
+  nameLines.slice(0, 2).forEach((line, index) => {
+    context.fillText(line, 126, 382 + index * 96);
+  });
+
+  context.font = "900 92px Bebas Neue, Manrope, sans-serif";
+  const headlineBottom = 382 + Math.max(nameLines.slice(0, 2).length - 1, 0) * 96;
+  context.fillText("SHOW UP?", 126, headlineBottom + 120);
+
+  context.beginPath();
+  context.arc(760, 356, 168, 0, Math.PI * 2);
+  context.fillStyle = "rgba(255, 255, 255, 0.08)";
+  context.fill();
+
+  const ringGradient = context.createConicGradient(-Math.PI / 2, 760, 356);
+  ringGradient.addColorStop(0, "#ff4fd8");
+  ringGradient.addColorStop(Math.min(currentScore / 100, 1), "#ffe68a");
+  ringGradient.addColorStop(
+    Math.min(currentScore / 100, 1),
+    "rgba(255, 255, 255, 0.1)",
+  );
+  ringGradient.addColorStop(1, "rgba(255, 255, 255, 0.1)");
+  context.beginPath();
+  context.arc(760, 356, 168, 0, Math.PI * 2);
+  context.strokeStyle = ringGradient;
+  context.lineWidth = 22;
+  context.stroke();
+
+  context.beginPath();
+  context.arc(760, 356, 126, 0, Math.PI * 2);
+  context.fillStyle = "rgba(5, 8, 20, 0.92)";
+  context.fill();
+
+  context.fillStyle = "#fdf7ff";
+  context.font = "900 116px Bebas Neue, Manrope, sans-serif";
+  context.textAlign = "center";
+  context.fillText(`${currentScore}%`, 760, 383);
+
+  context.fillStyle = "rgba(253, 247, 255, 0.75)";
+  context.font = "700 22px Manrope, sans-serif";
+  context.fillText("chance of arrival", 760, 425);
+
+  context.fillStyle = "rgba(255, 255, 255, 0.06)";
+  drawRoundedRect(context, 118, 600, 844, 454, 28);
+  context.fill();
+
+  context.textAlign = "left";
+  context.fillStyle = "#fdf7ff";
+  context.font = "800 28px Manrope, sans-serif";
+  context.fillText("VERDICT", 146, 660);
+
+  context.font = "800 52px Manrope, sans-serif";
+  const verdictLines = wrapText(context, lookupVerdict(currentScore), 760);
+  verdictLines.slice(0, 4).forEach((line, index) => {
+    context.fillText(line, 146, 760 + index * 66);
+  });
+
+  const sharePath = `/${slugifyName(currentGuestName) || "iulian"}?score=${currentScore}`;
+  const shareDisplay = `${new URL(getPublicBaseUrl()).host}${sharePath}`;
+
+  context.fillStyle = "rgba(255, 255, 255, 0.08)";
+  drawRoundedRect(context, 118, 1096, 844, 118, 24);
+  context.fill();
+
+  context.fillStyle = "#33f0ff";
+  context.font = "700 24px Manrope, sans-serif";
+  context.fillText("SHAMEFUL SHARE LINK", 146, 1144);
+
+  context.fillStyle = "rgba(253, 247, 255, 0.65)";
+  context.font = "700 26px Manrope, sans-serif";
+  const linkLines = wrapText(context, shareDisplay, 760);
+  linkLines.slice(0, 2).forEach((line, index) => {
+    context.fillText(line, 146, 1190 + index * 34);
+  });
+
+  const blob = await new Promise((resolve) => {
+    canvas.toBlob(resolve, "image/png");
+  });
+
+  if (!blob) {
+    throw new Error("Poster generation failed");
+  }
+
+  return blob;
+}
+
+function downloadBlob(blob, filename) {
+  const objectUrl = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = objectUrl;
+  link.download = filename;
+  link.click();
+  window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+}
+
 updateNameReferences(currentGuestName);
 syncUrl();
 
@@ -294,25 +498,48 @@ shamefulShareBtn.addEventListener("click", async () => {
   const shareText = buildShareText();
 
   try {
-    if (navigator.share) {
+    const shareBlob = await createSharePoster();
+    const shareFile = new File(
+      [shareBlob],
+      `${slugifyName(currentGuestName) || "guest"}-${currentScore}.png`,
+      { type: "image/png" },
+    );
+
+    if (
+      navigator.share &&
+      navigator.canShare &&
+      navigator.canShare({ files: [shareFile] })
+    ) {
       await navigator.share({
         title: `Will ${currentGuestName} Show Up?`,
         text: shareText,
+        files: [shareFile],
         url: shareUrl,
       });
-      setShareFeedback("Shame successfully broadcast.");
+      setShareFeedback(
+        "Poster shared. On mobile, pick Instagram or Facebook from the share sheet.",
+      );
       return;
     }
 
-    const socialUrl = new URL("https://twitter.com/intent/tweet");
-    socialUrl.searchParams.set("text", shareText);
-    socialUrl.searchParams.set("url", shareUrl);
-    window.open(socialUrl.toString(), "_blank", "noopener,noreferrer");
-    setShareFeedback("Share window opened. Use your powers irresponsibly.");
+    downloadBlob(
+      shareBlob,
+      `${slugifyName(currentGuestName) || "guest"}-${currentScore}-poster.png`,
+    );
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
+    }
+    setShareFeedback(
+      "Poster downloaded and caption copied. Upload it to Instagram or Facebook.",
+    );
   } catch (error) {
     try {
-      await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
-      setShareFeedback("Share text copied. Paste it anywhere shame is welcome.");
+      const fallbackBlob = await createSharePoster();
+      downloadBlob(
+        fallbackBlob,
+        `${slugifyName(currentGuestName) || "guest"}-${currentScore}-poster.png`,
+      );
+      setShareFeedback("Poster downloaded. Upload it manually if needed.");
     } catch {
       setShareFeedback("Sharing failed. The shame remains local.");
     }
